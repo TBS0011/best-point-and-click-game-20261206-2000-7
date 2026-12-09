@@ -3,10 +3,14 @@
 import puppeteer from 'puppeteer';
 import { createServer } from 'node:http';
 import { readFileSync, existsSync } from 'node:fs';
-import { extname, join, resolve, normalize } from 'node:path';
+import { extname, join, resolve, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { tmpdir } from 'node:os';
 
-const root = resolve('/home/hatch/workspace/makefun/point-and-click-7/game');
+// Paths are relative to this file, so the test runs from any checkout.
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, 'game');
+const shotPath = join(tmpdir(), 'pac-e2e.jpg');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
 const server = createServer((req, res) => {
   const path = normalize(join(root, decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '')));
@@ -39,7 +43,7 @@ await page.mouse.move(905, 470); // hover Tomas
 await sleep(300);
 const cursor = await page.$eval('#game', (el) => el.style.cursor);
 console.log('cursor over Tomas:', cursor);
-await page.screenshot({ path: '/tmp/pac-e2e.jpg', type: 'jpeg', quality: 88 });
+await page.screenshot({ path: shotPath, type: 'jpeg', quality: 88 });
 console.log('e2e screenshot saved');
 await browser.close();
 server.close();

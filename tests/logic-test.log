@@ -1,0 +1,18 @@
+PASS 1: 1. game starts on the play screen with an empty pack
+PASS 2: 2. Tomas first visit tells the whole story (storm cracked the lens)
+PASS 3: 3. Tomas remembers: second visit points at the logbook, never repeats the first story
+PASS 4: 4. logbook read; desk gives up the oil can and the matches
+PASS 5: 5. key found under the rug
+PASS 6: 6. brass key opens the sea-chest
+PASS 7: 7. spare lens taken from the chest
+PASS 8: 8. oil can filled at the drum
+PASS 9: 9. lens fitted to the lamp and leaves the pack
+PASS 10: 10. oil poured into the lamp
+PASS 11: 11. match lights the lamp and ends the game on the ending screen
+PASS 12: 12. matches before the lens: refused, the frame is empty
+PASS 13: 13. oil can before filling: refused, fill it at the drum first
+PASS 14: 14. oil before the lens: refused, the frame is empty
+PASS 15: 15. chest before the key: locked, waits for a key
+PASS 16: 16. matches after the lens but before oil: refused, the lamp needs oil first
+
+16 passed, 0 failed, 16 checks total.

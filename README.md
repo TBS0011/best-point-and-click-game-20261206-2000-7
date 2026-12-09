@@ -37,8 +37,10 @@ it copies `game/` and `screenshots/` to `/output` and writes
 
 ## Verified locally
 
-- Full puzzle chain played headlessly (16 checks: every step in order, and
-  the wrong orders refused with the story's own reasons) — all passed.
+- Full puzzle chain played headlessly — `tests/logic-test.mjs` (16 checks:
+  every step in order, and the wrong orders refused with the story's own
+  reasons), run record in `tests/logic-test.log` — all passed. Run it with
+  `node tests/logic-test.mjs` (Node 22, standard library only).
 - Played end to end in a real browser with the mouse: title, walk, take,
   hover labels, inventory, ending — all confirmed on screen.
 - Screenshots are real renders of the game's own code (`?shot=start|play|end`
